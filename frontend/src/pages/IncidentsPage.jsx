@@ -8,59 +8,85 @@ import {
   Camera,
   ChevronRight,
   Filter,
+  UserRound,
+  Car,
+  Eye,
+  Radio,
+  ScanLine,
+  Siren,
 } from "lucide-react";
 import { useState } from "react";
 
 const incidents = [
   {
-    id: "INC-1024",
-    title: "Unauthorized Entry Detected",
-    description: "Person detected entering a restricted area.",
-    location: "Block A - Main Entrance",
-    camera: "CAM-01",
+    id: "BSA-1024",
+    title: "Perimeter Intrusion Detected",
+    description:
+      "AI detected a person crossing the virtual boundary line in a restricted surveillance zone.",
+    location: "Border Sector A - Gate 04",
+    camera: "CCTV-014",
     time: "2 min ago",
-    severity: "High",
+    severity: "Critical",
     status: "Active",
+    type: "Person Intrusion",
+    confidence: "97%",
+    icon: UserRound,
   },
   {
-    id: "INC-1023",
-    title: "Suspicious Activity",
-    description: "Unusual movement detected near the parking area.",
-    location: "North Parking",
-    camera: "CAM-08",
+    id: "BSA-1023",
+    title: "Suspicious Loitering",
+    description:
+      "Person detected remaining within a restricted zone beyond the configured dwell-time threshold.",
+    location: "Border Sector B - Patrol Zone",
+    camera: "CCTV-027",
     time: "18 min ago",
-    severity: "Medium",
-    status: "Investigating",
-  },
-  {
-    id: "INC-1022",
-    title: "Crowd Detected",
-    description: "Large crowd detected near the student center.",
-    location: "Student Center",
-    camera: "CAM-12",
-    time: "42 min ago",
-    severity: "Medium",
-    status: "Investigating",
-  },
-  {
-    id: "INC-1021",
-    title: "Door Left Open",
-    description: "Restricted laboratory door remained open.",
-    location: "Science Block - Lab 204",
-    camera: "CAM-15",
-    time: "1 hr ago",
-    severity: "Low",
-    status: "Resolved",
-  },
-  {
-    id: "INC-1020",
-    title: "Emergency Alarm",
-    description: "Emergency alarm triggered in the administration block.",
-    location: "Administration Block",
-    camera: "CAM-03",
-    time: "2 hrs ago",
     severity: "High",
+    status: "Investigating",
+    type: "Loitering",
+    confidence: "91%",
+    icon: Eye,
+  },
+  {
+    id: "BSA-1022",
+    title: "Unauthorized Vehicle Movement",
+    description:
+      "AI detected a vehicle entering a monitored restricted corridor outside the permitted movement window.",
+    location: "Border Sector C - Service Road",
+    camera: "CCTV-031",
+    time: "42 min ago",
+    severity: "High",
+    status: "Investigating",
+    type: "Vehicle Detection",
+    confidence: "94%",
+    icon: Car,
+  },
+  {
+    id: "BSA-1021",
+    title: "Virtual Line Crossing",
+    description:
+      "Movement detected across a predefined virtual tripwire in a controlled border zone.",
+    location: "Border Sector D - Fence Line",
+    camera: "CCTV-042",
+    time: "1 hr ago",
+    severity: "Medium",
     status: "Resolved",
+    type: "Line Crossing",
+    confidence: "89%",
+    icon: ScanLine,
+  },
+  {
+    id: "BSA-1020",
+    title: "Multiple Person Detection",
+    description:
+      "AI analytics detected multiple individuals approaching a sensitive surveillance area.",
+    location: "Border Sector A - Observation Zone",
+    camera: "CCTV-008",
+    time: "2 hrs ago",
+    severity: "Critical",
+    status: "Resolved",
+    type: "Crowd / Group Detection",
+    confidence: "96%",
+    icon: UserRound,
   },
 ];
 
@@ -72,7 +98,8 @@ function Incidents() {
     const matchesSearch =
       incident.title.toLowerCase().includes(search.toLowerCase()) ||
       incident.location.toLowerCase().includes(search.toLowerCase()) ||
-      incident.id.toLowerCase().includes(search.toLowerCase());
+      incident.id.toLowerCase().includes(search.toLowerCase()) ||
+      incident.type.toLowerCase().includes(search.toLowerCase());
 
     const matchesFilter =
       filter === "All" || incident.status === filter;
@@ -82,19 +109,22 @@ function Incidents() {
 
   return (
     <div className="incidents-page">
-      {/* Page Header */}
+      {/* Header */}
       <div className="incidents-header">
         <div>
-          <p className="eyebrow">INCIDENT MANAGEMENT</p>
-          <h2>Incidents</h2>
+          <p className="eyebrow">AI VIDEO ANALYTICS • BORDER SURVEILLANCE</p>
+
+          <h2>Security Incidents</h2>
+
           <p className="incidents-subtitle">
-            Monitor, investigate and manage campus safety incidents.
+            AI-powered detection, prioritization and investigation of
+            security events across existing CCTV infrastructure.
           </p>
         </div>
 
         <div className="incident-security">
           <span className="status-dot"></span>
-          System Monitoring Active
+          AI Monitoring Active
         </div>
       </div>
 
@@ -106,7 +136,7 @@ function Incidents() {
           </div>
 
           <div>
-            <p>Active Incidents</p>
+            <p>Active Threats</p>
             <h3>3</h3>
           </div>
         </div>
@@ -117,7 +147,7 @@ function Incidents() {
           </div>
 
           <div>
-            <p>Investigating</p>
+            <p>Under Investigation</p>
             <h3>2</h3>
           </div>
         </div>
@@ -135,12 +165,59 @@ function Incidents() {
 
         <div className="incident-stat-card">
           <div className="incident-stat-icon neutral">
-            <AlertTriangle size={20} />
+            <Radio size={20} />
           </div>
 
           <div>
-            <p>Total Incidents</p>
-            <h3>17</h3>
+            <p>Cameras Monitored</p>
+            <h3>48</h3>
+          </div>
+        </div>
+      </div>
+
+      {/* AI Analytics Summary */}
+      <div className="ai-monitoring-strip">
+        <div className="ai-monitoring-item">
+          <div className="ai-monitoring-icon">
+            <ScanLine size={18} />
+          </div>
+
+          <div>
+            <span>Perimeter Analytics</span>
+            <strong>Operational</strong>
+          </div>
+        </div>
+
+        <div className="ai-monitoring-item">
+          <div className="ai-monitoring-icon">
+            <Camera size={18} />
+          </div>
+
+          <div>
+            <span>Connected CCTV</span>
+            <strong>48 / 48 Online</strong>
+          </div>
+        </div>
+
+        <div className="ai-monitoring-item">
+          <div className="ai-monitoring-icon">
+            <Eye size={18} />
+          </div>
+
+          <div>
+            <span>AI Detection Engine</span>
+            <strong>Running</strong>
+          </div>
+        </div>
+
+        <div className="ai-monitoring-item">
+          <div className="ai-monitoring-icon">
+            <Siren size={18} />
+          </div>
+
+          <div>
+            <span>Alert Pipeline</span>
+            <strong>Real-time</strong>
           </div>
         </div>
       </div>
@@ -149,12 +226,12 @@ function Incidents() {
       <div className="incidents-panel">
         <div className="incidents-panel-header">
           <div>
-            <p className="panel-label">RECENT EVENTS</p>
-            <h3>Incident Log</h3>
+            <p className="panel-label">AI DETECTED EVENTS</p>
+            <h3>Security Event Log</h3>
           </div>
 
           <div className="incident-count">
-            {filteredIncidents.length} incidents
+            {filteredIncidents.length} events
           </div>
         </div>
 
@@ -162,9 +239,10 @@ function Incidents() {
         <div className="incident-filters">
           <div className="incident-search">
             <Search size={16} />
+
             <input
               type="text"
-              placeholder="Search incidents..."
+              placeholder="Search events, sectors, cameras..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -187,72 +265,96 @@ function Incidents() {
 
         {/* Incident List */}
         <div className="incident-list">
-          {filteredIncidents.map((incident) => (
-            <div className="incident-row" key={incident.id}>
-              <div
-                className={`incident-severity-icon ${incident.severity.toLowerCase()}`}
-              >
-                <AlertTriangle size={19} />
-              </div>
+          {filteredIncidents.map((incident) => {
+            const IncidentIcon = incident.icon;
 
-              <div className="incident-main">
-                <div className="incident-title-row">
-                  <h4>{incident.title}</h4>
-
-                  <span
-                    className={`severity-badge ${incident.severity.toLowerCase()}`}
-                  >
-                    {incident.severity}
-                  </span>
-                </div>
-
-                <p className="incident-description">
-                  {incident.description}
-                </p>
-
-                <div className="incident-meta">
-                  <span>
-                    <MapPin size={12} />
-                    {incident.location}
-                  </span>
-
-                  <span>
-                    <Camera size={12} />
-                    {incident.camera}
-                  </span>
-
-                  <span>
-                    <Clock3 size={12} />
-                    {incident.time}
-                  </span>
-                </div>
-              </div>
-
-              <div className="incident-right">
-                <span
-                  className={`incident-status ${incident.status
-                    .toLowerCase()
-                    .replace(" ", "-")}`}
+            return (
+              <div className="incident-row" key={incident.id}>
+                {/* Event Icon */}
+                <div
+                  className={`incident-severity-icon ${incident.severity.toLowerCase()}`}
                 >
-                  {incident.status}
-                </span>
+                  <IncidentIcon size={19} />
+                </div>
 
-                <span className="incident-id">
-                  {incident.id}
-                </span>
+                {/* Main Information */}
+                <div className="incident-main">
+                  <div className="incident-title-row">
+                    <h4>{incident.title}</h4>
+
+                    <span
+                      className={`severity-badge ${incident.severity.toLowerCase()}`}
+                    >
+                      {incident.severity}
+                    </span>
+                  </div>
+
+                  <p className="incident-description">
+                    {incident.description}
+                  </p>
+
+                  <div className="incident-meta">
+                    <span>
+                      <MapPin size={12} />
+                      {incident.location}
+                    </span>
+
+                    <span>
+                      <Camera size={12} />
+                      {incident.camera}
+                    </span>
+
+                    <span>
+                      <Clock3 size={12} />
+                      {incident.time}
+                    </span>
+
+                    <span>
+                      <ScanLine size={12} />
+                      AI Confidence {incident.confidence}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Right Information */}
+                <div className="incident-right">
+                  <span
+                    className={`incident-status ${incident.status
+                      .toLowerCase()
+                      .replace(" ", "-")}`}
+                  >
+                    {incident.status}
+                  </span>
+
+                  <span className="incident-type">
+                    {incident.type}
+                  </span>
+
+                  <span className="incident-id">
+                    {incident.id}
+                  </span>
+                </div>
+
+                {/* View */}
+                <button
+                  className="incident-view-btn"
+                  title="View incident details"
+                >
+                  <ChevronRight size={18} />
+                </button>
               </div>
-
-              <button className="incident-view-btn">
-                <ChevronRight size={18} />
-              </button>
-            </div>
-          ))}
+            );
+          })}
 
           {filteredIncidents.length === 0 && (
             <div className="no-incidents">
               <AlertTriangle size={28} />
-              <h3>No incidents found</h3>
-              <p>Try changing your search or filter.</p>
+
+              <h3>No security events found</h3>
+
+              <p>
+                Try changing your search criteria or incident filter.
+              </p>
             </div>
           )}
         </div>
